@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160f2b">
+  <title>Für Maja ♡</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; overflow-x: hidden;
+      display: grid; place-items: center; padding: 28px 18px;
+      color: #fff; font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(ellipse at 50% 15%, #49305f 0%, #211632 42%, #100d1c 100%);
+    }
+    .stars, .stars::before, .stars::after {
+      position: fixed; inset: 0; pointer-events: none;
+      background-image: radial-gradient(2px 2px at 12% 18%, #ffffffaa 50%, transparent 60%),
+        radial-gradient(1px 1px at 78% 24%, #ffffff99 50%, transparent 60%),
+        radial-gradient(2px 2px at 63% 78%, #ffffff88 50%, transparent 60%),
+        radial-gradient(1px 1px at 28% 72%, #ffffffaa 50%, transparent 60%),
+        radial-gradient(1px 1px at 91% 61%, #ffffff88 50%, transparent 60%);
+      animation: twinkle 5s ease-in-out infinite alternate;
+    }
+    .stars::before, .stars::after { content: ""; transform: translate(20px, 30px); opacity: .5; }
+    .stars::after { transform: translate(-30px, -20px); opacity: .35; }
+    @keyframes twinkle { from { opacity: .45; } to { opacity: 1; } }
+    main {
+      width: min(100%, 620px); position: relative; z-index: 1;
+      padding: clamp(28px, 7vw, 52px) clamp(22px, 7vw, 54px);
+      text-align: center; border: 1px solid #ffffff25; border-radius: 28px;
+      background: linear-gradient(145deg, #ffffff12, #ffffff07);
+      box-shadow: 0 24px 80px #0007; backdrop-filter: blur(8px);
+    }
+    .heart { color: #ff9fca; font-size: 34px; margin-bottom: 12px; }
+    h1 { margin: 0 0 12px; font-size: clamp(42px, 10vw, 62px); font-weight: normal; color: #ffe3f0; }
+    .intro { color: #e8d9ed; font-size: 18px; line-height: 1.65; margin: 0 auto 28px; }
+    button {
+      border: 0; border-radius: 999px; padding: 15px 25px; cursor: pointer;
+      color: #29172e; font-size: 16px; font-weight: bold;
+      background: linear-gradient(110deg, #ffd1e5, #e8c9ff);
+      box-shadow: 0 8px 26px #e6a8d844; transition: transform .2s, box-shadow .2s;
+    }
+    button:active { transform: scale(.97); }
+    button:hover { box-shadow: 0 10px 32px #e6a8d877; }
+    #message {
+      display: none; margin-top: 30px; text-align: left;
+      color: #f7eefa; font-size: 18px; line-height: 1.85;
+      animation: appear .8s ease both;
+    }
+    #message p { margin: 0 0 17px; }
+    .signature { text-align: right; color: #ffc9e2; font-style: italic; margin-top: 22px; }
+    .tiny { margin-top: 28px; color: #cbb9d3; font: 13px Arial, sans-serif; opacity: .8; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main>
+    <div class="heart">♡</div>
+    <h1>Für Maja</h1>
+    <p class="intro">Manche Menschen machen einen Tag ein kleines bisschen schöner, einfach dadurch, dass es sie gibt.</p>
+    <button id="open" type="button">Öffne deine Nachricht ♡</button>
+    <section id="message" aria-live="polite">
+      <p>Hey Maja,</p>
+      <p>ich wollte dir einfach mal sagen, dass du wirklich wunderschön bist. Und ich meine damit nicht nur dein Aussehen, sondern auch deine Art, deine Persönlichkeit und die kleinen Dinge, die dich zu dir machen.</p>
+      <p>Vielleicht sage ich es nicht oft genug, aber du bist ein besonderer Mensch. Mit dir zu reden kann selbst einen ganz normalen Tag schöner machen, und ich hoffe, dass du nie vergisst, wie viel Schönes in dir steckt.</p>
+      <p>Ich weiß nicht immer, wie ich alles in Worte fassen soll. Aber wenn ich dir eine Sache mitgeben könnte, dann wäre es: Sieh dich manchmal so, wie andere dich sehen können — als jemanden, der wirklich etwas Besonderes ist.</p>
+      <p>Du musst darauf nichts Bestimmtes antworten. Ich wollte nur, dass du das einmal hörst. ♡</p>
+      <div class="signature">Pass auf dich auf, Maja. ♡</div>
+    </section>
+    <div class="tiny">Eine kleine Nachricht nur für dich.</div>
+  </main>
+  <script>
+    document.getElementById("open").addEventListener("click", function () {
+      document.getElementById("message").style.display = "block";
+      this.textContent = "♡";
+      this.disabled = true;
+      this.style.opacity = ".75";
+    });
+  </script>
+</body>
+</html>
